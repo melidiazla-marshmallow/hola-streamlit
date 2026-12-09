@@ -33,3 +33,19 @@ st.map(pd.DataFrame({"lat": [LAT], "lon": [LON]}), zoom=11)
 st.header("4. ¡Celebremos!")
 if st.button("Lanzar globos 🎈"):
     st.balloons()
+
+# 5. Datos curiosos de Yucatán
+st.header("5. Datos curiosos de Yucatán")
+st.markdown(
+    """
+- ☄️ **El asteroide de los dinosaurios cayó aquí.** El cráter de Chicxulub,
+  de unos 180 km de ancho, se formó hace unos 66 millones de años por el impacto
+  que se relaciona con la extinción de los dinosaurios.
+- 💧 **Casi no hay ríos en la superficie.** El suelo es de piedra caliza y el agua
+  corre bajo tierra; por eso hay miles de cenotes, pozos naturales donde se ve
+  ese río subterráneo.
+- 🏛️ **Chichén Itzá es una de las Nuevas 7 Maravillas del Mundo.** En los
+  equinoccios, la sombra en la escalinata de El Castillo parece una serpiente
+  que baja de la pirámide.
+"""
+)
