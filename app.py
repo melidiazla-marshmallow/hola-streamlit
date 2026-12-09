@@ -1,10 +1,12 @@
+import random
+
 import pandas as pd
 import streamlit as st
 
 # Datos personales: cámbialos por los tuyos
 NOMBRE = "Melissa"
-LUGAR = "Mi casa, en Mérida, Yucatán"
-LAT, LON = 20.9671, -89.6237  # centro de Mérida, no la dirección exacta
+LUGAR = "Londres, Inglaterra"
+LAT, LON = 51.5080, -0.1281  # Trafalgar Square
 
 st.set_page_config(page_title=f"Hola mundo de {NOMBRE}", page_icon="👋")
 st.title(f"Hola mundo de {NOMBRE}")
@@ -29,10 +31,43 @@ st.header("3. Mi lugar favorito")
 st.write(f"📍 {LUGAR}")
 st.map(pd.DataFrame({"lat": [LAT], "lon": [LON]}), zoom=11)
 
-# 4. Botón de globos
+# 4. Botón de dinosaurios
 st.header("4. ¡Celebremos!")
-if st.button("Lanzar globos 🎈"):
-    st.balloons()
+
+
+def lanzar_dinosaurios(cantidad=30):
+    """Hace que suban dinosaurios por la pantalla, como st.balloons()."""
+    # Un número distinto en cada clic para que la animación vuelva a empezar
+    st.session_state.lanzamientos = st.session_state.get("lanzamientos", 0) + 1
+    anim = f"subir{st.session_state.lanzamientos}"
+    dinos = "".join(
+        f'<span style="left:{random.randint(0, 95)}vw;'
+        f"font-size:{random.randint(32, 64)}px;"
+        f'animation-delay:{random.uniform(0, 1.5):.2f}s">'
+        f"{random.choice(['🦖', '🦕'])}</span>"
+        for _ in range(cantidad)
+    )
+    st.html(
+        f"""
+        <style>
+          .dinos-{anim} span {{
+            position: fixed; bottom: -80px; z-index: 9999;
+            pointer-events: none; opacity: 0;
+            animation: {anim} 3.5s ease-in forwards;
+          }}
+          @keyframes {anim} {{
+            0%   {{ transform: translateY(0) rotate(-10deg); opacity: 1; }}
+            50%  {{ transform: translateY(-60vh) rotate(10deg); opacity: 1; }}
+            100% {{ transform: translateY(-120vh) rotate(-10deg); opacity: 0; }}
+          }}
+        </style>
+        <div class="dinos-{anim}">{dinos}</div>
+        """
+    )
+
+
+if st.button("Lanzar dinosaurios 🦖"):
+    lanzar_dinosaurios()
 
 # 5. Datos curiosos de Yucatán
 st.header("5. Datos curiosos de Yucatán")
